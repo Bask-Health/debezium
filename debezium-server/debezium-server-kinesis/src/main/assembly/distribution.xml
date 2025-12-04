@@ -1,0 +1,29 @@
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.1.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.1.0 http://maven.apache.org/xsd/assembly-2.1.0.xsd">
+    <id>dist</id>
+    <formats>
+        <format>dir</format>
+        <format>tar.gz</format>
+    </formats>
+    <includeBaseDirectory>false</includeBaseDirectory>
+    <fileSets>
+        <!-- Copy the flat lib folder and the runner jar -->
+        <fileSet>
+            <directory>${project.build.directory}</directory>
+            <outputDirectory>debezium-server-dist</outputDirectory>
+            <includes>
+                <include>*-runner.jar</include>
+                <include>lib/**</include>
+            </includes>
+        </fileSet>
+        <!-- Optional: Include configuration if you have it -->
+        <fileSet>
+            <directory>${project.basedir}/src/main/resources</directory>
+            <outputDirectory>debezium-server-dist/conf</outputDirectory>
+            <includes>
+                <include>application.properties</include>
+            </includes>
+        </fileSet>
+    </fileSets>
+</assembly>

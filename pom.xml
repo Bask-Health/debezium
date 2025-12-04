@@ -231,6 +231,7 @@
         <module>quarkus-debezium-parent</module>
         <module>debezium-openlineage</module>
         <module>debezium-common</module>
+        <module>debezium-server/debezium-server-kinesis</module>
     </modules>
 
     <distributionManagement>
@@ -242,6 +243,17 @@
     </distributionManagement>
 
     <repositories>
+        <repository>
+            <id>oss-snapshots</id>
+            <name>OSS Snapshots</name>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+        </repository>
         <repository>
             <id>confluent</id>
             <name>Confluent</name>
